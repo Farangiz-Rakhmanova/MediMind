@@ -1,10 +1,5 @@
 //  Storage.cpp contains file handling with ifstream and ofstream.
 
-//  Safe saving: we first write a temporary file (.tmp). Only if
-//  that worked, the old file is copied to a backup (.bak) and the
-//  temporary file is renamed to the real name. So a crash while
-//  saving never destroys the old data.
-
 #include "Storage.h"
 #include "InputUtils.h"
 #include "TimeUtils.h"
