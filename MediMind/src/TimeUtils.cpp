@@ -1,4 +1,7 @@
 //  TimeUtils.cpp reads the real date/time and converts between "HH:MM" text and minutes after midnight.
+// All parts of project related to defining and reading the time and date from computer were made using AI(Claude) assistance.
+// This is mainly because we haven't worked with cctype and ctime libraries before,
+// but we wanted our project to be more detailed and advanced. 
 
 #include "TimeUtils.h"
 
