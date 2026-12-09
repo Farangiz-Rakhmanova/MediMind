@@ -1,3 +1,8 @@
+//Provided 12 ruled combination warning list isn't 100% accurate, this list was created only as an example 
+//for this project particularly, and all names of medications, their containing and dangerous combinations
+//were taken from internet sources and AI(Claude) recommendations. If this program is introduced to real users one day, 
+//combination lists should be created by the help of medical specialists.
+
 #include "Interactions.h"
 #include "InputUtils.h"
 
