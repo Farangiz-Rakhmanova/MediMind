@@ -1,5 +1,8 @@
 //  Storage.cpp contains file handling with ifstream and ofstream.
 
+// Idea of safe saving which is in 3 steps(.tmp, .bak, .csv) was suggested by AI(Claude) to make program more secure in case 
+// users forget to save changes manually or close program accidentally.
+
 #include "Storage.h"
 #include "InputUtils.h"
 #include "TimeUtils.h"
