@@ -3,15 +3,11 @@
 
 **Team:** MediCoders  
 
-Farangiz Raxmanova | 260309 | Team Lead: menus, input validation, file storage |
-Zaynab Odilbekova | 260005 | Developer: schedule, dose log, warnings |
+Farangiz Raxmanova | 260309 | Team Lead: menus, input validation, file storage
+Zaynab Odilbekova | 260005 | Developer: schedule, dose log, warnings
 
 MediMind is a console program written in C++17 that helps people who take several medicines a day.
 It keeps a list of medicines and their times, shows **today's schedule**, lets the user **mark each dose as taken or missed**, warns about **double doses** and **dangerous medicine combinations**, and prints a **weekly adherence report**. All data is saved in CSV files, so nothing is lost when the program is closed.
-
-**Who it is for:** elderly people and patients with several medicines, and the family caregivers or home nurses who help them.
-
-!!! MediMind is a student project. Its list of 12 combination rules is small and does **not** replace advice from a doctor or pharmacist !!!
 
 ---
 
@@ -121,32 +117,3 @@ date,medId,time,status,loggedAt
 ```
 
 ---
-
-## C++ concepts used
-
-- **Control structures:** `while` loops, `for` loops, nested loops, `switch` on an `enum class`
-- **Functions:** separate functions for every task, pass by reference (`int& expected`), default arguments
-- **Arrays:** fixed array of structs for the interaction rules (`RULES[]`, size computed with `sizeof`)
-- **Structures and classes:** `struct Medication`, `DoseRecord`, `ScheduleItem`, `InteractionRule`; `class MediMind` with private data
-- **Strings:** `getline`, `find`, `substr`, case-insensitive comparison, trimming
-- **Vectors and algorithms:** `std::vector`, `std::sort` with a lambda comparator, `std::find`
-- **File handling:** `ifstream` / `ofstream`, CSV parsing, `std::filesystem` for safe saving and backups
-- **Error handling:** `cin.fail()`, `cin.clear()`, `cin.ignore()`, `try` / `catch` for damaged file lines
-- **Streams:** one `printWeeklyReport(std::ostream&)` function writes to the screen and to a file
-- **Date and time:** `<ctime>` (`time`, `localtime`, `mktime`, `strftime`)
-
-## Key algorithms
-
-1. **Time as minutes:** `"08:30"` becomes `8 * 60 + 30 = 510`, so times can be compared and sorted.
-2. **Schedule:** every (medicine, time) pair goes into one vector; `std::sort` orders it by time, then by name.
-3. **Adherence:** `taken / expected * 100` over the last 7 days. Doses that were not logged count as missed; doses before the start date or later today are not counted.
-4. **Combinations:** each pair `i < j` of medicines is compared with every rule in both orders (A + B or B + A); a rule matches when the medicine name contains the drug name.
-5. **Safe save:** write `.tmp` → copy old file to `.bak` → rename `.tmp` to the real name.
-
-## Future improvements
-
-1. Real alarms and notifications in a mobile or desktop app
-2. Several patient profiles for one caregiver
-3. A professional drug database instead of our 12-rule list
-4. Weekly report as a PDF to share with a doctor
-5. Password protection for personal health data
